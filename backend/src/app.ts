@@ -21,7 +21,7 @@ app.get("/api/health", (_, res) => {
   });
 });
 
-// Gemini Test Route
+// Gemini Test
 app.get("/api/gemini-test", async (_, res) => {
   try {
     const response = await ai.models.generateContent({
@@ -44,34 +44,6 @@ app.get("/api/gemini-test", async (_, res) => {
 });
 
 // Upload Route
-app.use("/api/upload", uploadRoutes);
-
-export default app;
-
-// ✅ Test OpenAI Connection
-app.get("/api/openai-test", async (_, res) => {
-  try {
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-      input: "Reply with exactly: OpenAI Connected",
-    });
-
-    res.json({
-      success: true,
-      response: response.output_text,
-    });
-  } catch (error: any) {
-    console.error(error);
-
-    res.status(500).json({
-      success: false,
-      message: error.message,
-      error: error,
-    });
-  }
-});
-
-// Register upload route
 app.use("/api/upload", uploadRoutes);
 
 export default app;
